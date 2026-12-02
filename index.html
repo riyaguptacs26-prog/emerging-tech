@@ -1,0 +1,1602 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WanderCraft Travel & Guides — Curated Journeys & Vetted Local Experts</title>
+
+  <!-- Google Fonts: Editorial Serif (Playfair Display) & Clean Sans (Plus Jakarta Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            sand: {
+              50: '#FAF8F5',
+              100: '#F4EFE6',
+              200: '#E8DFD1',
+              300: '#D6C7B2',
+            },
+            forest: {
+              800: '#1D3C34',
+              900: '#132924',
+            },
+            terracotta: {
+              500: '#C85A32',
+              600: '#B04A25',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom editorial touches & scrollbar polish */
+    body {
+      background-color: #FAF8F5;
+      color: #1C1917;
+    }
+
+    .glass-nav {
+      background: rgba(250, 248, 245, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    /* Smooth drawer transitions */
+    .drawer-backdrop {
+      transition: opacity 0.3s ease;
+    }
+    .drawer-panel {
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Hide scrollbar for clean horizontal pills on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Subtle card hover image zoom */
+    .card-img-zoom {
+      transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .group:hover .card-img-zoom {
+      transform: scale(1.06);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-terracotta-500 selection:text-white">
+
+  <!-- ==================== STICKY HEADER / NAVIGATION ==================== -->
+  <header class="sticky top-0 z-40 glass-nav border-b border-stone-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3.5 flex items-center justify-between gap-4">
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-2.5 group">
+        <div class="w-10 h-10 rounded-xl bg-forest-900 text-sand-50 flex items-center justify-center shadow-sm group-hover:bg-terracotta-500 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+          </svg>
+        </div>
+        <div>
+          <span class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-forest-900">WanderCraft</span>
+          <span class="hidden sm:block text-[10px] uppercase tracking-[0.2em] text-stone-500 font-semibold -mt-1">Travel &amp; Guides</span>
+        </div>
+      </a>
+
+      <!-- Desktop Anchor Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-stone-700">
+        <a href="#destinations" class="hover:text-terracotta-500 transition-colors">Curated Guides</a>
+        <a href="#local-guides" class="hover:text-terracotta-500 transition-colors">Local Experts</a>
+        <a href="#editorial-promise" class="hover:text-terracotta-500 transition-colors">How We Curate</a>
+      </nav>
+
+      <!-- Action Buttons: Trip Planner Drawer Trigger -->
+      <div class="flex items-center gap-2.5">
+        <button
+          id="openPlannerBtn"
+          onclick="togglePlannerDrawer(true)"
+          class="relative inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-forest-900 hover:bg-forest-800 text-sand-50 text-sm font-medium shadow-sm transition-all active:scale-95"
+          aria-label="Open Trip Planner"
+        >
+          <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+          </svg>
+          <span>Trip Planner</span>
+          <span
+            id="plannerCountBadge"
+            class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full bg-terracotta-500 text-white text-xs font-bold"
+          >0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section class="relative overflow-hidden bg-forest-900 text-sand-50">
+    <!-- Background Editorial Travel Image with Gradient Overlay -->
+    <div class="absolute inset-0">
+      <img
+        src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=2000&q=80"
+        onerror="this.src='https://placehold.co/1920x1080/132924/FAF8F5?text=WanderCraft+Journeys'"
+        alt="Dramatic mountain valley at golden hour"
+        class="w-full h-full object-cover object-center opacity-45"
+      />
+      <div class="absolute inset-0 bg-gradient-to-b from-forest-900/75 via-forest-900/65 to-forest-900"></div>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-20 sm:pt-24 sm:pb-28">
+      <div class="max-w-3xl mx-auto text-center">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-amber-200 text-xs font-semibold uppercase tracking-widest mb-6">
+          <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          2026 Field-Tested Itineraries &amp; Vetted Guides
+        </span>
+
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.12] tracking-tight text-white">
+          Journeys crafted with <span class="italic font-normal text-amber-200">local soul</span> &amp; editorial precision.
+        </h1>
+
+        <p class="mt-5 text-base sm:text-lg text-sand-200/90 max-w-2xl mx-auto leading-relaxed">
+          Explore day-by-day itineraries built by seasoned field writers, or book certified local storytellers, mountaineers, and culinary historians for unforgettable private tours.
+        </p>
+
+        <!-- Search Bar Card -->
+        <div class="mt-9 max-w-2xl mx-auto">
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 p-2 rounded-2xl sm:rounded-full bg-white shadow-2xl border border-stone-200/60">
+            <div class="flex items-center flex-1 px-4 py-2.5">
+              <svg class="w-5 h-5 text-stone-400 shrink-0 mr-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path stroke-linecap="round" d="M21 21l-4.35-4.35"></path>
+              </svg>
+              <input
+                id="heroSearchInput"
+                type="text"
+                placeholder="Search destination, country, or keyword (e.g., Kyoto, Dolomites, Peru)..."
+                class="w-full text-sm sm:text-base text-stone-800 placeholder-stone-400 focus:outline-none bg-transparent"
+              />
+              <button
+                id="clearSearchBtn"
+                onclick="clearSearch()"
+                class="hidden text-xs font-semibold text-stone-400 hover:text-stone-700 px-2 py-1"
+                title="Clear search"
+              >
+                Clear
+              </button>
+            </div>
+            <button
+              onclick="scrollToDestinations()"
+              class="px-7 py-3.5 rounded-xl sm:rounded-full bg-terracotta-500 hover:bg-terracotta-600 text-white font-semibold text-sm transition-colors shadow-md shrink-0"
+            >
+              Explore Guides
+            </button>
+          </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="mt-7 flex items-center justify-start sm:justify-center gap-2.5 overflow-x-auto no-scrollbar pb-2">
+          <button
+            data-category="All"
+            onclick="setCategoryFilter('All')"
+            class="category-pill active shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-amber-200 text-forest-900 shadow-sm"
+          >
+            All Journeys
+          </button>
+          <button
+            data-category="Mountains"
+            onclick="setCategoryFilter('Mountains')"
+            class="category-pill shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-white/10 hover:bg-white/20 text-sand-100 border border-white/15"
+          >
+            ⛰️ Mountains
+          </button>
+          <button
+            data-category="Beaches"
+            onclick="setCategoryFilter('Beaches')"
+            class="category-pill shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-white/10 hover:bg-white/20 text-sand-100 border border-white/15"
+          >
+            🌊 Beaches
+          </button>
+          <button
+            data-category="Cultural Heritage"
+            onclick="setCategoryFilter('Cultural Heritage')"
+            class="category-pill shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-white/10 hover:bg-white/20 text-sand-100 border border-white/15"
+          >
+            🏛️ Cultural Heritage
+          </button>
+          <button
+            data-category="Adventure"
+            onclick="setCategoryFilter('Adventure')"
+            class="category-pill shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-white/10 hover:bg-white/20 text-sand-100 border border-white/15"
+          >
+            🧭 Adventure
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== POPULAR DESTINATIONS GRID ==================== -->
+  <section id="destinations" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Section Header -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-[0.2em] text-terracotta-500">Editorial Field Notes</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest-900 mt-1">Curated Destination Guides</h2>
+      </div>
+      <div class="flex items-center gap-3 text-sm text-stone-600">
+        <span id="resultsCounter" class="font-medium bg-sand-100 px-3.5 py-1.5 rounded-full border border-sand-200">
+          Showing 6 destinations
+        </span>
+      </div>
+    </div>
+
+    <!-- Destination Cards Grid -->
+    <div id="destinationsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+      <!-- Populated dynamically via JavaScript -->
+    </div>
+
+    <!-- Empty State if search yields 0 matches -->
+    <div id="emptyDestinationsState" class="hidden text-center py-16 px-4 rounded-3xl bg-sand-100/70 border border-sand-200">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-sand-200 text-forest-900 flex items-center justify-center mb-4">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </div>
+      <h3 class="font-serif text-2xl font-bold text-forest-900">No matching destinations found</h3>
+      <p class="text-stone-600 text-sm mt-2 max-w-md mx-auto">
+        Try adjusting your search keywords or reset the category filters to explore all curated field guides.
+      </p>
+      <button
+        onclick="resetAllFilters()"
+        class="mt-5 px-5 py-2.5 rounded-full bg-forest-900 text-white text-sm font-semibold hover:bg-forest-800 transition-colors"
+      >
+        Reset Filters
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== EDITORIAL PROMISE BANNER ==================== -->
+  <section id="editorial-promise" class="py-12 bg-sand-100 border-y border-sand-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="flex items-start gap-4">
+          <div class="w-11 h-11 rounded-2xl bg-forest-900 text-amber-200 flex items-center justify-center shrink-0 font-serif font-bold text-lg">01</div>
+          <div>
+            <h3 class="font-serif text-lg font-bold text-forest-900">Zero Sponsored Placements</h3>
+            <p class="text-sm text-stone-600 mt-1 leading-relaxed">Every itinerary, boutique stay, and trail route is independently researched and verified on the ground.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-4">
+          <div class="w-11 h-11 rounded-2xl bg-forest-900 text-amber-200 flex items-center justify-center shrink-0 font-serif font-bold text-lg">02</div>
+          <div>
+            <h3 class="font-serif text-lg font-bold text-forest-900">Certified Local Storytellers</h3>
+            <p class="text-sm text-stone-600 mt-1 leading-relaxed">We partner directly with licensed historians, alpine guides, and naturalists—100% of guide fees go to them.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-4">
+          <div class="w-11 h-11 rounded-2xl bg-forest-900 text-amber-200 flex items-center justify-center shrink-0 font-serif font-bold text-lg">03</div>
+          <div>
+            <h3 class="font-serif text-lg font-bold text-forest-900">Build Your Custom Dossier</h3>
+            <p class="text-sm text-stone-600 mt-1 leading-relaxed">Bookmark destinations and preferred local guides into your personal Trip Planner anytime.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== LOCAL TOUR GUIDES SECTION ==================== -->
+  <section id="local-guides" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-[0.2em] text-terracotta-500">Human Connection</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest-900 mt-1">Vetted Local Tour Guides</h2>
+        <p class="text-stone-600 text-sm sm:text-base mt-2 max-w-2xl">
+          Go beyond guidebooks with resident experts who unlock hidden neighborhoods, private workshops, and off-trail vantage points.
+        </p>
+      </div>
+      <div class="flex items-center gap-2 text-xs font-semibold text-forest-900 bg-emerald-50 border border-emerald-200 px-3.5 py-2 rounded-full self-start md:self-auto">
+        <svg class="w-4 h-4 text-emerald-600" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+        </svg>
+        <span>Background-Checked &amp; Licensed</span>
+      </div>
+    </div>
+
+    <!-- Guides Grid -->
+    <div id="guidesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- Populated dynamically via JavaScript -->
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-forest-900 text-sand-200 pt-14 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-10 pb-10 border-b border-white/10">
+        <div class="md:col-span-2">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-terracotta-500 text-white flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+              </svg>
+            </div>
+            <span class="font-serif text-2xl font-bold text-white">WanderCraft Travel &amp; Guides</span>
+          </div>
+          <p class="text-sm text-sand-300 mt-4 max-w-md leading-relaxed">
+            Slow travel dispatches, meticulously paced itineraries, and direct connections with extraordinary local guides across six continents.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="font-serif text-base font-semibold text-white mb-3">Explore</h4>
+          <ul class="space-y-2 text-sm text-sand-300">
+            <li><a href="#destinations" onclick="setCategoryFilter('Mountains')" class="hover:text-amber-200 transition-colors">Mountain Expeditions</a></li>
+            <li><a href="#destinations" onclick="setCategoryFilter('Beaches')" class="hover:text-amber-200 transition-colors">Coastal &amp; Island Escapes</a></li>
+            <li><a href="#destinations" onclick="setCategoryFilter('Cultural Heritage')" class="hover:text-amber-200 transition-colors">Cultural Heritage</a></li>
+            <li><a href="#local-guides" class="hover:text-amber-200 transition-colors">Meet Our Local Guides</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-serif text-base font-semibold text-white mb-3">Your Dossier</h4>
+          <p class="text-sm text-sand-300 mb-3">Save itineraries and compare local guides side-by-side.</p>
+          <button
+            onclick="togglePlannerDrawer(true)"
+            class="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-colors"
+          >
+            Open Saved Trip Planner →
+          </button>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-sand-300/70 gap-3">
+        <p>© 2026 WanderCraft Travel &amp; Guides. Crafted for curious travelers.</p>
+        <p>All itineraries verified for seasonal accuracy.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL 1: VIEW DESTINATION GUIDE DRAWER ==================== -->
+  <div id="guideModalBackdrop" class="fixed inset-0 z-50 hidden">
+    <!-- Dark Overlay -->
+    <div onclick="closeGuideModal()" class="absolute inset-0 bg-stone-950/60 backdrop-blur-xs"></div>
+
+    <!-- Slide-Over Editorial Drawer -->
+    <div class="absolute inset-y-0 right-0 w-full max-w-2xl bg-sand-50 shadow-2xl overflow-y-auto flex flex-col">
+      <!-- Top Sticky Bar -->
+      <div class="sticky top-0 z-20 flex items-center justify-between px-6 py-4 bg-sand-50/95 backdrop-blur-md border-b border-stone-200">
+        <span id="modalCategoryTag" class="px-3 py-1 rounded-full bg-forest-900 text-amber-200 text-xs font-semibold uppercase tracking-wider">
+          Category
+        </span>
+        <div class="flex items-center gap-2">
+          <button
+            id="modalBookmarkBtn"
+            onclick="toggleBookmarkFromModal()"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-stone-300 bg-white hover:bg-sand-100 text-xs font-semibold text-stone-800 transition-colors"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+            </svg>
+            <span id="modalBookmarkLabel">Save to Planner</span>
+          </button>
+          <button
+            onclick="closeGuideModal()"
+            class="p-2 rounded-full bg-stone-200/70 hover:bg-stone-300 text-stone-700 transition-colors"
+            aria-label="Close guide"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Modal Dynamic Content Container -->
+      <div id="guideModalContent" class="p-6 sm:p-8 space-y-8">
+        <!-- Injected via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: BOOK A LOCAL GUIDE MODAL ==================== -->
+  <div id="bookingModalBackdrop" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div onclick="closeBookingModal()" class="absolute inset-0 bg-stone-950/65 backdrop-blur-xs"></div>
+
+    <div class="relative w-full max-w-lg rounded-3xl bg-white shadow-2xl border border-stone-200 overflow-hidden z-10">
+      <!-- Header -->
+      <div class="px-6 py-5 bg-forest-900 text-white flex items-center justify-between">
+        <div>
+          <p class="text-[11px] uppercase tracking-widest text-amber-300 font-semibold">Private Local Experience</p>
+          <h3 id="bookingModalTitle" class="font-serif text-2xl font-bold mt-0.5">Book Local Guide</h3>
+        </div>
+        <button
+          onclick="closeBookingModal()"
+          class="p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"
+          aria-label="Close booking modal"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Form View -->
+      <form id="bookingForm" onsubmit="submitBooking(event)" class="p-6 space-y-4">
+        <!-- Guide Summary Pill -->
+        <div id="bookingGuideSummary" class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-sand-50 border border-sand-200">
+          <!-- Injected via JS -->
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="bookingDate" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">Preferred Date</label>
+            <input
+              id="bookingDate"
+              type="date"
+              required
+              class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:border-forest-900"
+            />
+          </div>
+          <div>
+            <label for="bookingDuration" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">Tour Package</label>
+            <select
+              id="bookingDuration"
+              onchange="updateBookingEstimate()"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm bg-white focus:outline-none focus:border-forest-900"
+            >
+              <option value="half">Half-Day Walk (4 hrs)</option>
+              <option value="full" selected>Full-Day Immersion (8 hrs)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="bookingTravelerName" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">Your Full Name</label>
+            <input
+              id="bookingTravelerName"
+              type="text"
+              required
+              placeholder="e.g. Elena Rostova"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:border-forest-900"
+            />
+          </div>
+          <div>
+            <label for="bookingTravelersCount" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">Group Size</label>
+            <select
+              id="bookingTravelersCount"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm bg-white focus:outline-none focus:border-forest-900"
+            >
+              <option value="1">1 Traveler (Solo)</option>
+              <option value="2" selected>2 Travelers</option>
+              <option value="3-4">3–4 Travelers</option>
+              <option value="5+">5+ Private Group</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="bookingNotes" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">Interests or Dietary / Pace Notes</label>
+          <textarea
+            id="bookingNotes"
+            rows="2"
+            placeholder="Tell your guide what excites you most (photography, street food, architecture, gentle pace)..."
+            class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm focus:outline-none focus:border-forest-900"
+          ></textarea>
+        </div>
+
+        <!-- Price Estimate Box -->
+        <div class="flex items-center justify-between px-4 py-3 rounded-2xl bg-emerald-50/80 border border-emerald-200">
+          <div>
+            <span class="text-xs font-semibold text-emerald-900">Estimated Total</span>
+            <p class="text-[11px] text-emerald-700">No upfront charge until guide confirms</p>
+          </div>
+          <span id="bookingTotalPrice" class="font-serif text-2xl font-bold text-forest-900">$180</span>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-3.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-semibold text-sm shadow-md transition-colors"
+        >
+          Confirm Reservation Request
+        </button>
+      </form>
+
+      <!-- Instant Confirmation View (Hidden initially) -->
+      <div id="bookingConfirmationView" class="hidden p-7 text-center space-y-4">
+        <div class="w-16 h-16 mx-auto rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center">
+          <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+        <div>
+          <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold uppercase tracking-wider">Request Confirmed</span>
+          <h4 class="font-serif text-2xl font-bold text-forest-900 mt-2">Your Local Guide is Reserved!</h4>
+          <p id="confirmationSummaryText" class="text-sm text-stone-600 mt-2 leading-relaxed">
+            <!-- Filled via JS -->
+          </p>
+        </div>
+        <div class="p-4 rounded-2xl bg-sand-50 border border-sand-200 text-left text-xs text-stone-700 space-y-1.5">
+          <div class="flex justify-between">
+            <span class="text-stone-500">Reference ID:</span>
+            <span id="confirmationRefCode" class="font-mono font-bold text-forest-900">#WC-8492</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-stone-500">Selected Date:</span>
+            <span id="confirmationDateDisplay" class="font-semibold"></span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-stone-500">Estimated Rate:</span>
+            <span id="confirmationPriceDisplay" class="font-semibold"></span>
+          </div>
+        </div>
+        <div class="pt-2 flex flex-col sm:flex-row gap-2.5">
+          <button
+            onclick="closeBookingModal()"
+            class="flex-1 py-3 rounded-xl bg-forest-900 hover:bg-forest-800 text-white text-sm font-semibold transition-colors"
+          >
+            Done
+          </button>
+          <button
+            onclick="closeBookingModal(); togglePlannerDrawer(true);"
+            class="flex-1 py-3 rounded-xl border border-stone-300 hover:bg-sand-100 text-stone-800 text-sm font-semibold transition-colors"
+          >
+            View Trip Planner
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== DRAWER 3: TRIP PLANNER / BOOKMARKS DRAWER ==================== -->
+  <div id="plannerDrawerBackdrop" class="fixed inset-0 z-50 hidden">
+    <div onclick="togglePlannerDrawer(false)" class="absolute inset-0 bg-stone-950/60 backdrop-blur-xs"></div>
+
+    <div class="absolute inset-y-0 right-0 w-full max-w-md bg-sand-50 shadow-2xl flex flex-col">
+      <!-- Drawer Header -->
+      <div class="px-6 py-5 bg-forest-900 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <svg class="w-5 h-5 text-amber-300" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M5 4a2 2 0 012-2h6a2 2 0 012 2v14l-5-2.5L5 18V4z" />
+          </svg>
+          <div>
+            <h3 class="font-serif text-xl font-bold">My Trip Planner</h3>
+            <p class="text-xs text-sand-300">Saved destinations &amp; vetted guides</p>
+          </div>
+        </div>
+        <button
+          onclick="togglePlannerDrawer(false)"
+          class="p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"
+          aria-label="Close trip planner"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Drawer Body -->
+      <div id="plannerBody" class="flex-1 overflow-y-auto p-6 space-y-6">
+        <!-- Populated via JS -->
+      </div>
+
+      <!-- Drawer Footer -->
+      <div id="plannerFooter" class="p-5 bg-white border-t border-stone-200 flex items-center justify-between gap-3">
+        <button
+          onclick="clearAllSaved()"
+          class="text-xs font-semibold text-stone-500 hover:text-red-600 transition-colors"
+        >
+          Clear All Saved
+        </button>
+        <button
+          onclick="exportTripSummary()"
+          class="px-5 py-2.5 rounded-full bg-forest-900 hover:bg-forest-800 text-white text-xs font-semibold transition-colors"
+        >
+          Copy Itinerary Summary
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div
+    id="toastBanner"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-3"
+  >
+    <div class="px-5 py-3 rounded-full bg-forest-900 text-sand-50 text-xs sm:text-sm font-medium shadow-xl border border-white/15 flex items-center gap-2.5">
+      <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+      <span id="toastMessage">Saved to your Trip Planner</span>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT DATA & INTERACTIVITY ==================== -->
+  <script>
+    // -------------------------------------------------------------------------
+    // 1. CURATED DATA: DESTINATIONS & LOCAL TOUR GUIDES
+    // -------------------------------------------------------------------------
+    const DESTINATIONS = [
+      {
+        id: 'dolomites-italy',
+        title: 'Alta Via Ridge & Val di Funes',
+        location: 'Dolomites, Italy',
+        category: 'Mountains',
+        rating: 4.9,
+        reviews: 318,
+        duration: '6 Days',
+        budget: '$1,450 – $2,100',
+        bestTime: 'June – September (Wildflowers & Clear Passes)',
+        image: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=80',
+        summary: 'Traverse jagged pale limestone spires, sleep in family-run alpine rifugios, and savor South Tyrolean speck and strudel above emerald meadows.',
+        itinerary: [
+          { day: 'Day 1', title: 'Bolzano Arrival & Castelrotto Foothills', desc: 'Acclimatize with an afternoon stroll through larch forests and sunset views over the Sciliar massif.' },
+          { day: 'Day 2', title: 'Seceda Ridgeline Traverse', desc: 'Take the early cable car from Ortisei to walk the dramatic knife-edge grass ridge before midday clouds roll in.' },
+          { day: 'Day 3', title: 'Val di Funes & Santa Maddalena', desc: 'Hike the Adolf Munkel trail beneath the towering Odle peaks, ending at the iconic alpine church meadow.' },
+          { day: 'Day 4', title: 'Tre Cime di Lavaredo Circuit', desc: 'Circle the three monumental towers at dawn and explore WWI rock tunnels along Monte Paterno.' },
+          { day: 'Day 5', title: 'Lago di Braies & Rifugio Fanes', desc: 'Kayak the turquoise glacial waters early, then ascend into the high karst plateau of Fanes.' },
+          { day: 'Day 6', title: 'Cortina d’Ampezzo Farewell', desc: 'Morning espresso in Cortina followed by scenic descent back toward Venice or Verona.' }
+        ],
+        packingTips: [
+          'Broken-in waterproof mid-cut hiking boots with Vibram soles',
+          'Packable down jacket & Gore-Tex shell (alpine weather shifts rapidly)',
+          '20–30L daypack with rain cover and trekking poles',
+          'Silk sleeping liner for mountain rifugio overnight stays'
+        ]
+      },
+      {
+        id: 'kyoto-nara-japan',
+        title: 'Zen Gardens, Cedar Trails & Tea Houses',
+        location: 'Kyoto & Nara, Japan',
+        category: 'Cultural Heritage',
+        rating: 5.0,
+        reviews: 542,
+        duration: '7 Days',
+        budget: '$1,800 – $2,600',
+        bestTime: 'March – April (Cherry Blossoms) or November (Momiji Autumn)',
+        image: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1200&q=80',
+        summary: 'Step beyond crowded shrines into quiet moss temples, artisan pottery kilns in Higashiyama, and lantern-lit wooden alleys in Gion.',
+        itinerary: [
+          { day: 'Day 1', title: 'Higashiyama Lantern Walk', desc: 'Arrive in Kyoto and wander Sannenzaka’s preserved wooden lanes at dusk after day-trippers depart.' },
+          { day: 'Day 2', title: 'Fushimi Inari Summit & Sake Breweries', desc: 'Climb past thousands of vermilion torii gates at 6:30 AM, then taste spring-water sake in Fushimi.' },
+          { day: 'Day 3', title: 'Arashiyama Bamboo & Otagi Nenbutsu-ji', desc: 'Explore the mossy hillside temple of 1,200 expressive stone rakan statues and Okochi Sanso villa.' },
+          { day: 'Day 4', title: 'Private Matcha Ceremony & Nishiki Kitchen', desc: 'Join a tea master in Uji before sampling Kyoto’s seasonal obanzai delicacies.' },
+          { day: 'Day 5', title: 'Nara Ancient Capitals & Kasuga Primeval Forest', desc: 'Walk beneath 3,000 stone lanterns to Todai-ji’s Great Buddha and tranquil Naramachi.' },
+          { day: 'Day 6', title: 'Kurama to Kibune Mountain Pilgrimage', desc: 'Hike over cedar-clad Mount Kurama and dine over cool river waters in Kibune.' },
+          { day: 'Day 7', title: 'Philosopher’s Path & Kinkaku-ji Morning', desc: 'Final quiet stroll along the cherry-lined canal before bullet train departure.' }
+        ],
+        packingTips: [
+          'Slip-on walking shoes (you will remove footwear dozens of times at temples)',
+          'Compact coin pouch & IC transit card for seamless local buses/trains',
+          'Lightweight breathable layers and modest attire covering shoulders',
+          'Portable power bank and small folding umbrella'
+        ]
+      },
+      {
+        id: 'amalfi-capri-coast',
+        title: 'Cliffside Lemon Groves & Hidden Coves',
+        location: 'Amalfi Coast & Capri, Italy',
+        category: 'Beaches',
+        rating: 4.8,
+        reviews: 289,
+        duration: '5 Days',
+        budget: '$1,650 – $2,400',
+        bestTime: 'May – June or September – October (Warm Seas, Fewer Crowds)',
+        image: 'https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1200&q=80',
+        summary: 'Sail past sea stacks in a classic wooden gozzo boat, hike the Path of the Gods high above the Tyrrhenian Sea, and dine in family trattorias.',
+        itinerary: [
+          { day: 'Day 1', title: 'Ravello Villa Terraces & Sunset Aperitivo', desc: 'Settle into clifftop Ravello and tour Villa Cimbrone’s Infinity Terrace overlooking the gulf.' },
+          { day: 'Day 2', title: 'Sentiero degli Dei (Path of the Gods)', desc: 'Hike from Bomerano to Nocelle above Positano, descending 1,700 steps for a refreshing swim.' },
+          { day: 'Day 3', title: 'Private Wooden Gozzo Boat to Capri', desc: 'Cruise past Li Galli islets, swim in the Green Grotto, and walk Anacapri’s quiet artisan lanes.' },
+          { day: 'Day 4', title: 'Amalfi Lemon Farm & Atrani Alleyways', desc: 'Tour terraced sfusato lemon orchards and learn handmade scialatielli pasta rolling.' },
+          { day: 'Day 5', title: 'Cetara Fishing Village & Departure', desc: 'Sample traditional colatura di alici by the harbor before heading to Naples.' }
+        ],
+        packingTips: [
+          'Grippy sandals or water shoes for pebble beaches and boat boarding',
+          'Linen shirts, wide-brim sun hat, and reef-safe high-SPF sunscreen',
+          'Soft-sided duffle or carry-on (much easier on cliffside village stairs)',
+          'Light evening wrap for breezy coastal ferry rides'
+        ]
+      },
+      {
+        id: 'patagonia-torres',
+        title: 'Granite Towers & Glacial Icefields',
+        location: 'Patagonia, Chile & Argentina',
+        category: 'Adventure',
+        rating: 4.9,
+        reviews: 245,
+        duration: '8 Days',
+        budget: '$2,300 – $3,400',
+        bestTime: 'November – March (Austral Summer)',
+        image: 'https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&fit=crop&w=1200&q=80',
+        summary: 'Experience raw southern wilderness where condors soar above turquoise glacial lakes, roaring winds, and calving ice walls.',
+        itinerary: [
+          { day: 'Day 1', title: 'Puerto Natales Gear Check & Fjord Sunset', desc: 'Briefing with mountain guides and waterfront dinner overlooking Ultima Esperanza Sound.' },
+          { day: 'Day 2', title: 'Base of the Towers Sunrise Trek', desc: 'Ascend Moraine Valley to witness first light illuminating the three granite monoliths.' },
+          { day: 'Day 3', title: 'French Valley & Hanging Glaciers', desc: 'Cross suspension bridges deep into the amphitheater of Paine Grande and Los Cuernos.' },
+          { day: 'Day 4', title: 'Grey Glacier Kayak Expedition', desc: 'Paddle safely among electric-blue icebergs calved from the Southern Patagonian Ice Field.' },
+          { day: 'Day 5', title: 'Border Crossing to El Calafate', desc: 'Scenic steppe drive spotting guanacos and Andean foxes en route to Argentina.' },
+          { day: 'Day 6', title: 'Perito Moreno Ice Trekking', desc: 'Strap on crampons to walk across crevasses and cobalt meltwater streams on the glacier.' },
+          { day: 'Day 7', title: 'El Chaltén & Laguna de los Tres', desc: 'Full-day trek facing Mount Fitz Roy’s iconic jagged skyline.' },
+          { day: 'Day 8', title: 'Estancia Asado & Flight Home', desc: 'Traditional Patagonian lamb roast at a historic sheep ranch before departure.' }
+        ],
+        packingTips: [
+          'Windproof & waterproof outer shell jacket and rain pants (essential for 60km/h gusts)',
+          'Merino wool base layers and fleece mid-layer',
+          'UV-blocking glacier sunglasses and high-SPF lip balm',
+          'Reusable 2L hydration bladder (glacial streams are safe to drink from)'
+        ]
+      },
+      {
+        id: 'marrakech-atlas-morocco',
+        title: 'Red Medina Courtyards & High Atlas Kasbahs',
+        location: 'Marrakech & Atlas Mountains, Morocco',
+        category: 'Cultural Heritage',
+        rating: 4.8,
+        reviews: 374,
+        duration: '6 Days',
+        budget: '$1,100 – $1,650',
+        bestTime: 'March – May or September – November',
+        image: 'https://images.unsplash.com/photo-1539020140153-e479b8c22e70?auto=format&fit=crop&w=1200&q=80',
+        summary: 'Navigate labyrinthine spice souks with a master historian, sleep in cedar-carved riads, and share mint tea in Berber mountain villages.',
+        itinerary: [
+          { day: 'Day 1', title: 'Riad Check-in & Jemaa el-Fnaa Twilight', desc: 'Unwind in a tranquil tiled courtyard before tasting slow-roasted mechoui and spiced harira.' },
+          { day: 'Day 2', title: 'Bahia Palace, Ben Youssef & Artisan Guilds', desc: 'Go behind closed workshop doors to meet brass engravers, zellige tile cutters, and leather dyers.' },
+          { day: 'Day 3', title: 'Jardin Majorelle & Moroccan Cooking Class', desc: 'Shop the morning produce market with a dada chef to craft preserved-lemon chicken tagine.' },
+          { day: 'Day 4', title: 'Imlil & High Atlas Berber Trail', desc: 'Drive into walnut-shaded valleys and trek between terraced mud-brick villages.' },
+          { day: 'Day 5', title: 'Agafay Stone Desert Sunset Camp', desc: 'Camel ride across lunar desert dunes with live Amazigh music under the stars.' },
+          { day: 'Day 6', title: 'Traditional Hammam & Departure', desc: 'Rejuvenate with black eucalyptus soap scrub before airport transfer.' }
+        ],
+        packingTips: [
+          'Loose-fitting cotton or linen clothing that covers shoulders and knees',
+          'Comfortable closed-toe walking shoes for uneven cobblestone medina alleys',
+          'Light scarf or shawl for sun, dust, and mosque/village etiquette',
+          'Small bills in Moroccan Dirhams for souk tips and tea'
+        ]
+      },
+      {
+        id: 'raja-ampat-indonesia',
+        title: 'Karst Lagoons & Coral Reef Sanctuaries',
+        location: 'Raja Ampat, Indonesia',
+        category: 'Beaches',
+        rating: 4.9,
+        reviews: 196,
+        duration: '7 Days',
+        budget: '$1,950 – $2,900',
+        bestTime: 'October – April (Calm Seas & Peak Visibility)',
+        image: 'https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?auto=format&fit=crop&w=1200&q=80',
+        summary: 'Drift over the planet’s richest marine biodiversity, climb limestone viewpoints at Wayag, and stay in eco-bungalows built over crystal lagoons.',
+        itinerary: [
+          { day: 'Day 1', title: 'Sorong Ferry & Kri Island Overwater Bungalow', desc: 'Arrive in the heart of Dampier Strait and take your first house-reef sunset snorkel.' },
+          { day: 'Day 2', title: 'Cape Kri & Manta Sandy Drift', desc: 'Swim alongside graceful reef manta rays at cleaning stations with marine biologists.' },
+          { day: 'Day 3', title: 'Piaynemo Karst Viewpoint & Star Lagoon', desc: 'Climb wooden steps for panoramic views of emerald mushroom islets.' },
+          { day: 'Day 4', title: 'Hidden Bay of Kabui & Bat Caves', desc: 'Skiff through narrow jungle-draped limestone channels and limestone arches.' },
+          { day: 'Day 5', title: 'Red Bird-of-Paradise Dawn Hike', desc: 'Venture into Waigeo’s rainforest at 5:00 AM to witness endemic birds displaying in the canopy.' },
+          { day: 'Day 6', title: 'Arborek Village & Coral Restoration', desc: 'Meet local Papuan weavers and plant coral frames with community conservationists.' },
+          { day: 'Day 7', title: 'Morning Paddleboard & Sorong Return', desc: 'Final glassy-water paddle before returning to mainland West Papua.' }
+        ],
+        packingTips: [
+          'Long-sleeve UV rash guard (protects against sun and jellyfish without excess sunscreen)',
+          'Personal well-fitting snorkel mask and dry bag for boat transfers',
+          'Biodegradable reef-safe sunscreen & insect repellent for jungle walks',
+          'Quick-dry sandals and lightweight headlamp'
+        ]
+      }
+    ];
+
+    const LOCAL_GUIDES = [
+      {
+        id: 'guide-kenji',
+        name: 'Kenji Takahashi',
+        city: 'Kyoto, Japan',
+        avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80',
+        specialty: 'Zen Architecture & Tea Culture',
+        languages: ['English', 'Japanese', 'French'],
+        hourlyRate: 45,
+        dayRate: 280,
+        rating: 5.0,
+        toursCompleted: 412,
+        bio: 'Former temple restoration researcher who unlocks quiet gardens, private tea rooms, and family-run kaiseki kitchens.'
+      },
+      {
+        id: 'guide-chiara',
+        name: 'Chiara Bellini',
+        city: 'Dolomites & Amalfi, Italy',
+        avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=600&q=80',
+        specialty: 'UIAA Alpine Trekking & Gastronomy',
+        languages: ['English', 'Italian', 'German'],
+        hourlyRate: 50,
+        dayRate: 310,
+        rating: 4.9,
+        toursCompleted: 295,
+        bio: 'Certified mountain leader and sommelier blending high-altitude ridge hikes with authentic rifugio farm lunches.'
+      },
+      {
+        id: 'guide-tariq',
+        name: 'Tariq Benali',
+        city: 'Marrakech, Morocco',
+        avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80',
+        specialty: 'Medina History & Artisan Craft',
+        languages: ['English', 'Arabic', 'French', 'Spanish'],
+        hourlyRate: 35,
+        dayRate: 210,
+        rating: 4.9,
+        toursCompleted: 530,
+        bio: 'Born inside the Marrakech Medina; introduces travelers directly to master zellige tilemakers, spice herbalists, and Berber elders.'
+      },
+      {
+        id: 'guide-mateo',
+        name: 'Mateo Valdivia',
+        city: 'Patagonia, Chile',
+        avatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=80',
+        specialty: 'Glaciology & Wildlife Photography',
+        languages: ['English', 'Spanish'],
+        hourlyRate: 48,
+        dayRate: 295,
+        rating: 5.0,
+        toursCompleted: 268,
+        bio: 'Naturalist guide and wilderness first responder specializing in puma tracking, glacier ice walks, and golden-hour composition.'
+      }
+    ];
+
+    // -------------------------------------------------------------------------
+    // 2. APPLICATION STATE (WITH LOCALSTORAGE PERSISTENCE)
+    // -------------------------------------------------------------------------
+    let activeCategory = 'All';
+    let searchQuery = '';
+    let activeModalDestinationId = null;
+    let activeBookingGuide = null;
+
+    // Load saved items from localStorage or initialize empty arrays
+    let savedDestinationIds = JSON.parse(localStorage.getItem('wc_saved_destinations') || '[]');
+    let savedGuideIds = JSON.parse(localStorage.getItem('wc_saved_guides') || '[]');
+
+    function persistPlannerState() {
+      localStorage.setItem('wc_saved_destinations', JSON.stringify(savedDestinationIds));
+      localStorage.setItem('wc_saved_guides', JSON.stringify(savedGuideIds));
+      updatePlannerBadge();
+      renderPlannerDrawer();
+    }
+
+    // -------------------------------------------------------------------------
+    // 3. RENDER DESTINATIONS GRID & FILTERING
+    // -------------------------------------------------------------------------
+    function getFilteredDestinations() {
+      return DESTINATIONS.filter(dest => {
+        const matchesCategory = activeCategory === 'All' || dest.category === activeCategory;
+        const q = searchQuery.trim().toLowerCase();
+        const matchesQuery =
+          !q ||
+          dest.title.toLowerCase().includes(q) ||
+          dest.location.toLowerCase().includes(q) ||
+          dest.category.toLowerCase().includes(q) ||
+          dest.summary.toLowerCase().includes(q);
+        return matchesCategory && matchesQuery;
+      });
+    }
+
+    function renderDestinations() {
+      const grid = document.getElementById('destinationsGrid');
+      const emptyState = document.getElementById('emptyDestinationsState');
+      const counter = document.getElementById('resultsCounter');
+      const filtered = getFilteredDestinations();
+
+      counter.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? 'destination' : 'destinations'}`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      grid.innerHTML = filtered
+        .map(dest => {
+          const isSaved = savedDestinationIds.includes(dest.id);
+          return `
+            <article class="group bg-white rounded-3xl overflow-hidden border border-stone-200/90 shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col">
+              <!-- Card Image Header -->
+              <div class="relative h-60 overflow-hidden bg-stone-200">
+                <img
+                  src="${dest.image}"
+                  onerror="this.src='https://placehold.co/800x600/1D3C34/FAF8F5?text=${encodeURIComponent(dest.location)}'"
+                  alt="${dest.title}"
+                  class="w-full h-full object-cover card-img-zoom"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-stone-950/60 via-transparent to-black/15"></div>
+
+                <!-- Top Badges: Category & Bookmark Button -->
+                <div class="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between">
+                  <span class="px-3 py-1 rounded-full bg-white/95 backdrop-blur-xs text-forest-900 text-xs font-bold shadow-xs">
+                    ${dest.category}
+                  </span>
+                  <button
+                    onclick="toggleSaveDestination('${dest.id}')"
+                    aria-label="Save ${dest.title} to Trip Planner"
+                    class="w-9 h-9 rounded-full flex items-center justify-center transition-all shadow-sm ${
+                      isSaved
+                        ? 'bg-terracotta-500 text-white'
+                        : 'bg-white/90 hover:bg-white text-stone-700'
+                    }"
+                  >
+                    <svg class="w-4 h-4" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+                    </svg>
+                  </button>
+                </div>
+
+                <!-- Bottom Location & Rating Overlay -->
+                <div class="absolute bottom-3.5 left-4 right-4 flex items-center justify-between text-white">
+                  <span class="text-xs font-semibold tracking-wide flex items-center gap-1">
+                    <svg class="w-3.5 h-3.5 text-amber-300" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" />
+                    </svg>
+                    ${dest.location}
+                  </span>
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-black/50 backdrop-blur-xs text-xs font-bold text-amber-300">
+                    ★ ${dest.rating.toFixed(1)} <span class="text-stone-300 font-normal">(${dest.reviews})</span>
+                  </span>
+                </div>
+              </div>
+
+              <!-- Card Body -->
+              <div class="p-6 flex-1 flex flex-col">
+                <h3 class="font-serif text-xl font-bold text-forest-900 group-hover:text-terracotta-500 transition-colors leading-snug">
+                  ${dest.title}
+                </h3>
+                <p class="text-sm text-stone-600 mt-2.5 line-clamp-2 leading-relaxed">
+                  ${dest.summary}
+                </p>
+
+                <!-- Duration & Budget Meta Pills -->
+                <div class="mt-5 pt-4 border-t border-stone-100 flex items-center justify-between text-xs text-stone-600">
+                  <div>
+                    <span class="block text-[10px] uppercase tracking-wider text-stone-400 font-bold">Duration</span>
+                    <span class="font-semibold text-stone-800">${dest.duration}</span>
+                  </div>
+                  <div class="text-right">
+                    <span class="block text-[10px] uppercase tracking-wider text-stone-400 font-bold">Est. Budget</span>
+                    <span class="font-semibold text-forest-900">${dest.budget}</span>
+                  </div>
+                </div>
+
+                <!-- View Guide Action Button -->
+                <button
+                  onclick="openGuideModal('${dest.id}')"
+                  class="mt-5 w-full py-3 px-4 rounded-xl bg-sand-100 hover:bg-forest-900 text-forest-900 hover:text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2"
+                >
+                  <span>View Guide &amp; Itinerary</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                  </svg>
+                </button>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    function setCategoryFilter(category) {
+      activeCategory = category;
+
+      // Update active pill styling
+      document.querySelectorAll('.category-pill').forEach(pill => {
+        const isMatch = pill.getAttribute('data-category') === category;
+        if (isMatch) {
+          pill.className =
+            'category-pill active shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-amber-200 text-forest-900 shadow-sm';
+        } else {
+          pill.className =
+            'category-pill shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-white/10 hover:bg-white/20 text-sand-100 border border-white/15';
+        }
+      });
+
+      renderDestinations();
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('heroSearchInput');
+      input.value = '';
+      searchQuery = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      renderDestinations();
+    }
+
+    function resetAllFilters() {
+      clearSearch();
+      setCategoryFilter('All');
+    }
+
+    function scrollToDestinations() {
+      document.getElementById('destinations').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // -------------------------------------------------------------------------
+    // 4. RENDER LOCAL TOUR GUIDES SECTION
+    // -------------------------------------------------------------------------
+    function renderLocalGuides() {
+      const grid = document.getElementById('guidesGrid');
+
+      grid.innerHTML = LOCAL_GUIDES.map(guide => {
+        const isSaved = savedGuideIds.includes(guide.id);
+        return `
+          <div class="bg-white rounded-3xl p-5 border border-stone-200/90 shadow-xs hover:shadow-lg transition-all flex flex-col justify-between">
+            <div>
+              <!-- Top Portrait & Bookmark -->
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-3.5">
+                  <img
+                    src="${guide.avatar}"
+                    onerror="this.src='https://placehold.co/200x200/132924/FAF8F5?text=${encodeURIComponent(guide.name[0])}'"
+                    alt="${guide.name}"
+                    class="w-15 h-15 rounded-2xl object-cover border border-stone-200 shrink-0"
+                  />
+                  <div>
+                    <h3 class="font-serif text-lg font-bold text-forest-900 leading-tight">${guide.name}</h3>
+                    <p class="text-xs text-stone-500 font-medium mt-0.5">${guide.city}</p>
+                    <div class="inline-flex items-center gap-1 text-xs font-bold text-amber-600 mt-1">
+                      ★ ${guide.rating.toFixed(1)} <span class="text-stone-400 font-normal">(${guide.toursCompleted} tours)</span>
+                    </div>
+                  </div>
+                </div>
+
+                <button
+                  onclick="toggleSaveGuide('${guide.id}')"
+                  title="${isSaved ? 'Remove from Trip Planner' : 'Save Guide to Trip Planner'}"
+                  class="p-2 rounded-full border transition-colors shrink-0 ${
+                    isSaved
+                      ? 'bg-terracotta-500 border-terracotta-500 text-white'
+                      : 'border-stone-200 text-stone-500 hover:text-forest-900 hover:bg-sand-100'
+                  }"
+                >
+                  <svg class="w-4 h-4" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Specialty Tag -->
+              <div class="mt-4">
+                <span class="inline-block px-3 py-1 rounded-lg bg-sand-100 text-forest-900 text-xs font-semibold">
+                  ${guide.specialty}
+                </span>
+              </div>
+
+              <!-- Bio -->
+              <p class="text-xs text-stone-600 mt-3 leading-relaxed">
+                ${guide.bio}
+              </p>
+
+              <!-- Languages -->
+              <div class="mt-4">
+                <span class="block text-[10px] uppercase tracking-wider font-bold text-stone-400 mb-1.5">Languages Spoken</span>
+                <div class="flex flex-wrap gap-1.5">
+                  ${guide.languages
+                    .map(
+                      lang =>
+                        `<span class="px-2.5 py-0.5 rounded-md bg-stone-100 text-stone-700 text-[11px] font-medium">${lang}</span>`
+                    )
+                    .join('')}
+                </div>
+              </div>
+            </div>
+
+            <!-- Rates & Book CTA -->
+            <div class="mt-5 pt-4 border-t border-stone-100">
+              <div class="flex items-baseline justify-between mb-3">
+                <div>
+                  <span class="font-serif text-xl font-bold text-forest-900">$${guide.hourlyRate}</span>
+                  <span class="text-xs text-stone-500">/ hour</span>
+                </div>
+                <div class="text-xs font-semibold text-stone-600">
+                  $${guide.dayRate} <span class="font-normal text-stone-400">/ full day</span>
+                </div>
+              </div>
+
+              <button
+                onclick="openBookingModal('${guide.id}')"
+                class="w-full py-2.5 px-4 rounded-xl bg-forest-900 hover:bg-terracotta-500 text-white text-xs sm:text-sm font-semibold transition-colors shadow-xs"
+              >
+                Book a Guide
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // -------------------------------------------------------------------------
+    // 5. DESTINATION "VIEW GUIDE" MODAL / DRAWER
+    // -------------------------------------------------------------------------
+    function openGuideModal(destId) {
+      const dest = DESTINATIONS.find(d => d.id === destId);
+      if (!dest) return;
+
+      activeModalDestinationId = destId;
+      document.getElementById('modalCategoryTag').textContent = `${dest.category} • ${dest.duration}`;
+      updateModalBookmarkButton();
+
+      const content = document.getElementById('guideModalContent');
+      content.innerHTML = `
+        <!-- Hero Banner -->
+        <div class="relative h-64 sm:h-72 rounded-3xl overflow-hidden shadow-md">
+          <img
+            src="${dest.image}"
+            onerror="this.src='https://placehold.co/1000x600/132924/FAF8F5?text=${encodeURIComponent(dest.title)}'"
+            alt="${dest.title}"
+            class="w-full h-full object-cover"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-stone-950/80 via-stone-950/20 to-transparent"></div>
+          <div class="absolute bottom-5 left-5 right-5 text-white">
+            <p class="text-xs font-semibold uppercase tracking-widest text-amber-300">${dest.location}</p>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold mt-1 leading-tight">${dest.title}</h2>
+          </div>
+        </div>
+
+        <!-- Key Quick-Facts Bar -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="p-4 rounded-2xl bg-white border border-stone-200">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-stone-400 block">Best Time to Visit</span>
+            <span class="text-xs font-semibold text-forest-900 mt-1 block">${dest.bestTime}</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-white border border-stone-200">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-stone-400 block">Estimated Budget</span>
+            <span class="text-xs font-semibold text-forest-900 mt-1 block">${dest.budget} / person</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-white border border-stone-200">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-stone-400 block">Field Rating</span>
+            <span class="text-xs font-semibold text-amber-600 mt-1 block">★ ${dest.rating.toFixed(1)} (${dest.reviews} verified reviews)</span>
+          </div>
+        </div>
+
+        <!-- Editorial Overview -->
+        <div>
+          <h3 class="font-serif text-xl font-bold text-forest-900">Editorial Overview</h3>
+          <p class="text-sm text-stone-700 mt-2 leading-relaxed">${dest.summary}</p>
+        </div>
+
+        <!-- Day-by-Day Itinerary -->
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-serif text-xl font-bold text-forest-900">Day-by-Day Itinerary</h3>
+            <span class="text-xs font-semibold text-terracotta-500">${dest.itinerary.length} Curated Days</span>
+          </div>
+          <div class="space-y-4 border-l-2 border-forest-900/20 ml-2.5 pl-5">
+            ${dest.itinerary
+              .map(
+                item => `
+                <div class="relative">
+                  <span class="absolute -left-[27px] top-1 w-3 h-3 rounded-full bg-terracotta-500 ring-4 ring-sand-50"></span>
+                  <span class="text-xs font-bold uppercase tracking-wider text-terracotta-500">${item.day}</span>
+                  <h4 class="font-serif text-base font-bold text-forest-900 mt-0.5">${item.title}</h4>
+                  <p class="text-xs sm:text-sm text-stone-600 mt-1 leading-relaxed">${item.desc}</p>
+                </div>
+              `
+              )
+              .join('')}
+          </div>
+        </div>
+
+        <!-- Essential Packing Tips -->
+        <div class="p-5 sm:p-6 rounded-3xl bg-forest-900 text-sand-50">
+          <div class="flex items-center gap-2 mb-3">
+            <svg class="w-5 h-5 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <h3 class="font-serif text-lg font-bold text-white">Field-Tested Packing Essentials</h3>
+          </div>
+          <ul class="space-y-2.5 text-xs sm:text-sm text-sand-200">
+            ${dest.packingTips
+              .map(
+                tip => `
+                <li class="flex items-start gap-2.5">
+                  <span class="text-amber-300 font-bold">•</span>
+                  <span>${tip}</span>
+                </li>
+              `
+              )
+              .join('')}
+          </ul>
+        </div>
+      `;
+
+      document.getElementById('guideModalBackdrop').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeGuideModal() {
+      document.getElementById('guideModalBackdrop').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+      activeModalDestinationId = null;
+    }
+
+    function updateModalBookmarkButton() {
+      if (!activeModalDestinationId) return;
+      const isSaved = savedDestinationIds.includes(activeModalDestinationId);
+      const btn = document.getElementById('modalBookmarkBtn');
+      const label = document.getElementById('modalBookmarkLabel');
+
+      if (isSaved) {
+        btn.className =
+          'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-terracotta-500 text-white text-xs font-semibold transition-colors';
+        label.textContent = 'Saved in Planner';
+      } else {
+        btn.className =
+          'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-stone-300 bg-white hover:bg-sand-100 text-xs font-semibold text-stone-800 transition-colors';
+        label.textContent = 'Save to Planner';
+      }
+    }
+
+    function toggleBookmarkFromModal() {
+      if (!activeModalDestinationId) return;
+      toggleSaveDestination(activeModalDestinationId);
+      updateModalBookmarkButton();
+    }
+
+    // -------------------------------------------------------------------------
+    // 6. BOOK A LOCAL GUIDE MODAL & INSTANT CONFIRMATION
+    // -------------------------------------------------------------------------
+    function openBookingModal(guideId) {
+      const guide = LOCAL_GUIDES.find(g => g.id === guideId);
+      if (!guide) return;
+
+      activeBookingGuide = guide;
+
+      // Reset views (show form, hide confirmation)
+      document.getElementById('bookingForm').classList.remove('hidden');
+      document.getElementById('bookingConfirmationView').classList.add('hidden');
+
+      document.getElementById('bookingModalTitle').textContent = `Book ${guide.name}`;
+      document.getElementById('bookingGuideSummary').innerHTML = `
+        <img
+          src="${guide.avatar}"
+          alt="${guide.name}"
+          class="w-12 h-12 rounded-xl object-cover shrink-0"
+        />
+        <div class="flex-1 min-w-0">
+          <div class="font-serif font-bold text-forest-900 text-sm truncate">${guide.name}</div>
+          <div class="text-xs text-stone-500 truncate">${guide.city} • ${guide.specialty}</div>
+        </div>
+        <div class="text-right shrink-0">
+          <span class="text-xs font-bold text-forest-900">$${guide.dayRate}/day</span>
+          <span class="block text-[10px] text-stone-400">$${guide.hourlyRate}/hr</span>
+        </div>
+      `;
+
+      // Default date to 14 days from today
+      const futureDate = new Date();
+      futureDate.setDate(futureDate.getDate() + 14);
+      const isoDate = futureDate.toISOString().split('T')[0];
+      const dateInput = document.getElementById('bookingDate');
+      dateInput.min = new Date().toISOString().split('T')[0];
+      dateInput.value = isoDate;
+
+      updateBookingEstimate();
+
+      const backdrop = document.getElementById('bookingModalBackdrop');
+      backdrop.classList.remove('hidden');
+      backdrop.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function updateBookingEstimate() {
+      if (!activeBookingGuide) return;
+      const pkg = document.getElementById('bookingDuration').value;
+      const total = pkg === 'half' ? activeBookingGuide.hourlyRate * 4 : activeBookingGuide.dayRate;
+      document.getElementById('bookingTotalPrice').textContent = `$${total}`;
+    }
+
+    function submitBooking(event) {
+      event.preventDefault();
+      if (!activeBookingGuide) return;
+
+      const travelerName = document.getElementById('bookingTravelerName').value.trim();
+      const dateVal = document.getElementById('bookingDate').value;
+      const pkg = document.getElementById('bookingDuration').value;
+      const total = pkg === 'half' ? activeBookingGuide.hourlyRate * 4 : activeBookingGuide.dayRate;
+      const refNumber = `#WC-${Math.floor(1000 + Math.random() * 9000)}`;
+
+      // Automatically bookmark the booked guide into the user's Trip Planner if not already saved
+      if (!savedGuideIds.includes(activeBookingGuide.id)) {
+        savedGuideIds.push(activeBookingGuide.id);
+        persistPlannerState();
+        renderLocalGuides();
+      }
+
+      document.getElementById('confirmationSummaryText').textContent =
+        `Thank you, ${travelerName}! ${activeBookingGuide.name} in ${activeBookingGuide.city} has received your ${
+          pkg === 'half' ? 'Half-Day Walk' : 'Full-Day Immersion'
+        } request and will send your custom meeting point shortly.`;
+      document.getElementById('confirmationRefCode').textContent = refNumber;
+      document.getElementById('confirmationDateDisplay').textContent = dateVal;
+      document.getElementById('confirmationPriceDisplay').textContent = `$${total}`;
+
+      document.getElementById('bookingForm').classList.add('hidden');
+      document.getElementById('bookingConfirmationView').classList.remove('hidden');
+    }
+
+    function closeBookingModal() {
+      const backdrop = document.getElementById('bookingModalBackdrop');
+      backdrop.classList.add('hidden');
+      backdrop.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+      activeBookingGuide = null;
+    }
+
+    // -------------------------------------------------------------------------
+    // 7. TRIP PLANNER / BOOKMARK DRAWER & TOAST FEEDBACK
+    // -------------------------------------------------------------------------
+    function toggleSaveDestination(destId) {
+      const dest = DESTINATIONS.find(d => d.id === destId);
+      if (!dest) return;
+
+      const index = savedDestinationIds.indexOf(destId);
+      if (index > -1) {
+        savedDestinationIds.splice(index, 1);
+        showToast(`Removed "${dest.location}" from Trip Planner`);
+      } else {
+        savedDestinationIds.push(destId);
+        showToast(`Saved "${dest.location}" to Trip Planner`);
+      }
+
+      persistPlannerState();
+      renderDestinations();
+    }
+
+    function toggleSaveGuide(guideId) {
+      const guide = LOCAL_GUIDES.find(g => g.id === guideId);
+      if (!guide) return;
+
+      const index = savedGuideIds.indexOf(guideId);
+      if (index > -1) {
+        savedGuideIds.splice(index, 1);
+        showToast(`Removed guide ${guide.name}`);
+      } else {
+        savedGuideIds.push(guideId);
+        showToast(`Saved guide ${guide.name} to Trip Planner`);
+      }
+
+      persistPlannerState();
+      renderLocalGuides();
+    }
+
+    function updatePlannerBadge() {
+      const total = savedDestinationIds.length + savedGuideIds.length;
+      document.getElementById('plannerCountBadge').textContent = total;
+    }
+
+    function togglePlannerDrawer(open) {
+      const backdrop = document.getElementById('plannerDrawerBackdrop');
+      if (open) {
+        renderPlannerDrawer();
+        backdrop.classList.remove('hidden');
+        document.body.classList.add('overflow-hidden');
+      } else {
+        backdrop.classList.add('hidden');
+        document.body.classList.remove('overflow-hidden');
+      }
+    }
+
+    function renderPlannerDrawer() {
+      const body = document.getElementById('plannerBody');
+      const footer = document.getElementById('plannerFooter');
+      const total = savedDestinationIds.length + savedGuideIds.length;
+
+      if (total === 0) {
+        footer.classList.add('hidden');
+        body.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 px-4">
+            <div class="w-16 h-16 rounded-3xl bg-sand-200/80 text-forest-900 flex items-center justify-center mb-4">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+              </svg>
+            </div>
+            <h4 class="font-serif text-xl font-bold text-forest-900">Your Trip Planner is Empty</h4>
+            <p class="text-xs sm:text-sm text-stone-600 mt-2 max-w-xs leading-relaxed">
+              Tap the bookmark icon on any destination guide or local expert to build your personal travel dossier.
+            </p>
+            <button
+              onclick="togglePlannerDrawer(false)"
+              class="mt-6 px-5 py-2.5 rounded-full bg-forest-900 text-white text-xs font-semibold hover:bg-forest-800 transition-colors"
+            >
+              Browse Destinations
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      footer.classList.remove('hidden');
+
+      const savedDestsHtml = savedDestinationIds
+        .map(id => DESTINATIONS.find(d => d.id === id))
+        .filter(Boolean)
+        .map(
+          dest => `
+          <div class="flex items-center gap-3 p-3 rounded-2xl bg-white border border-stone-200 shadow-2xs">
+            <img src="${dest.image}" alt="${dest.title}" class="w-16 h-16 rounded-xl object-cover shrink-0" />
+            <div class="flex-1 min-w-0">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-terracotta-500">${dest.location}</span>
+              <h5 class="font-serif text-sm font-bold text-forest-900 truncate">${dest.title}</h5>
+              <p class="text-xs text-stone-500 mt-0.5">${dest.duration} • ${dest.budget}</p>
+              <button
+                onclick="togglePlannerDrawer(false); openGuideModal('${dest.id}');"
+                class="text-[11px] font-semibold text-forest-900 underline mt-1"
+              >
+                Open Itinerary
+              </button>
+            </div>
+            <button
+              onclick="toggleSaveDestination('${dest.id}')"
+              class="p-1.5 text-stone-400 hover:text-red-600 transition-colors"
+              title="Remove"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        `
+        )
+        .join('');
+
+      const savedGuidesHtml = savedGuideIds
+        .map(id => LOCAL_GUIDES.find(g => g.id === id))
+        .filter(Boolean)
+        .map(
+          guide => `
+          <div class="flex items-center gap-3 p-3 rounded-2xl bg-white border border-stone-200 shadow-2xs">
+            <img src="${guide.avatar}" alt="${guide.name}" class="w-14 h-14 rounded-xl object-cover shrink-0" />
+            <div class="flex-1 min-w-0">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700">Local Expert</span>
+              <h5 class="font-serif text-sm font-bold text-forest-900 truncate">${guide.name}</h5>
+              <p class="text-xs text-stone-500 truncate">${guide.city} • $${guide.dayRate}/day</p>
+              <button
+                onclick="togglePlannerDrawer(false); openBookingModal('${guide.id}');"
+                class="text-[11px] font-semibold text-terracotta-500 underline mt-1"
+              >
+                Book Now
+              </button>
+            </div>
+            <button
+              onclick="toggleSaveGuide('${guide.id}')"
+              class="p-1.5 text-stone-400 hover:text-red-600 transition-colors"
+              title="Remove"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        `
+        )
+        .join('');
+
+      body.innerHTML = `
+        ${
+          savedDestinationIds.length > 0
+            ? `<div>
+                <h4 class="text-xs font-bold uppercase tracking-wider text-stone-500 mb-3">Saved Destinations (${savedDestinationIds.length})</h4>
+                <div class="space-y-3">${savedDestsHtml}</div>
+              </div>`
+            : ''
+        }
+        ${
+          savedGuideIds.length > 0
+            ? `<div>
+                <h4 class="text-xs font-bold uppercase tracking-wider text-stone-500 mb-3">Saved Local Guides (${savedGuideIds.length})</h4>
+                <div class="space-y-3">${savedGuidesHtml}</div>
+              </div>`
+            : ''
+        }
+      `;
+    }
+
+    function clearAllSaved() {
+      savedDestinationIds = [];
+      savedGuideIds = [];
+      persistPlannerState();
+      renderDestinations();
+      renderLocalGuides();
+      showToast('Cleared all saved items');
+    }
+
+    function exportTripSummary() {
+      const destTitles = savedDestinationIds
+        .map(id => DESTINATIONS.find(d => d.id === id))
+        .filter(Boolean)
+        .map(d => `• ${d.title} (${d.location} - ${d.duration})`);
+
+      const guideTitles = savedGuideIds
+        .map(id => LOCAL_GUIDES.find(g => g.id === id))
+        .filter(Boolean)
+        .map(g => `• ${g.name} (${g.city} - $${g.dayRate}/day)`);
+
+      const text = [
+        'WANDERCRAFT TRIP PLANNER DOSSIER',
+        '--------------------------------',
+        destTitles.length ? 'Saved Destinations:\n' + destTitles.join('\n') : '',
+        guideTitles.length ? '\nSaved Local Guides:\n' + guideTitles.join('\n') : ''
+      ]
+        .filter(Boolean)
+        .join('\n');
+
+      // Reliable clipboard copy compatible with iframe environments
+      const tempTextarea = document.createElement('textarea');
+      tempTextarea.value = text;
+      document.body.appendChild(tempTextarea);
+      tempTextarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Trip dossier copied to clipboard!');
+      } catch (err) {
+        showToast('Unable to copy automatically.');
+      }
+      document.body.removeChild(tempTextarea);
+    }
+
+    let toastTimeout = null;
+    function showToast(message) {
+      const toast = document.getElementById('toastBanner');
+      document.getElementById('toastMessage').textContent = message;
+
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2600);
+    }
+
+    // -------------------------------------------------------------------------
+    // 8. INITIALIZATION & KEYBOARD / SEARCH LISTENERS
+    // -------------------------------------------------------------------------
+    document.addEventListener('DOMContentLoaded', () => {
+      const searchInput = document.getElementById('heroSearchInput');
+      const clearBtn = document.getElementById('clearSearchBtn');
+
+      searchInput.addEventListener('input', e => {
+        searchQuery = e.target.value;
+        if (searchQuery.trim().length > 0) {
+          clearBtn.classList.remove('hidden');
+        } else {
+          clearBtn.classList.add('hidden');
+        }
+        renderDestinations();
+      });
+
+      // Allow Escape key to close any open modal or drawer
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          closeGuideModal();
+          closeBookingModal();
+          togglePlannerDrawer(false);
+        }
+      });
+
+      // Initial renders
+      updatePlannerBadge();
+      renderDestinations();
+      renderLocalGuides();
+    });
+  </script>
+</body>
+</html>
+```
